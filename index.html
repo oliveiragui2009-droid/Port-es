@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portões Performance - Orçamento</title>
+    
+    <!-- Carrega o PyScript para rodar Python no navegador -->
+    <link rel="stylesheet" href="https://pyscript.net">
+    <script type="module" src="https://pyscript.net"></script>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px;">
+
+    <h2>Portões Performance - Calculadora</h2>
+    <p>Aguarde alguns segundos o sistema carregar...</p>
+
+    <!-- O atributo terminal permite usar input() e print() direto na tela -->
+    <script type="py" terminal>
+        print('Olá... Seja bem-vindo ao site PORTÕES PERFORMANCE!')
+
+        largura = float(input('Por favor, coloque a largura do portão (ex: 3.0): ').replace(',', '.'))
+        altura = float(input('Por favor, informe a altura do portão (ex: 2.2): ').replace(',', '.'))
+
+        area = largura * altura
+
+        print('\nEscolha o modelo do portão:')
+        print('1 - Grade simples / Tubos (R$ 420/m²)')
+        print('2 - Chapa lisa fechada (R$ 550/m²)')
+        print('3 - Chapa Lambril / Veneziana (R$ 720/m²)')
+        print('4 - Portão Basculante (R$ 800/m²)')
+
+        opcao = input('Digite o número do modelo desejado: ')
+
+        if opcao == '1':
+            valor_m2 = 420.00
+            modelo = 'Grade simples'
+        elif opcao == '2':
+            valor_m2 = 550.00
+            modelo = 'Chapa lisa fechada'
+        elif opcao == '3':
+            valor_m2 = 720.00
+            modelo = 'Chapa Lambril / Veneziana'
+        elif opcao == '4':
+            valor_m2 = 800.00
+            modelo = 'Portão Basculante'
+        else:
+            valor_m2 = 500.00
+            modelo = 'Padrão'
+
+        valor_total = area * valor_m2
+
+        motor = input('Deseja incluir motor automático (+ R$ 850,00)? (s/n): ').lower()
+        if motor == 's':
+            valor_total += 850.00
+
+        print('\n--- RESUMO DO ORÇAMENTO ---')
+        print(f'Medidas: {largura}m x {altura}m (Área de {area:.2f}m²)')
+        print(f'Modelo: {modelo}')
+        print(f'Valor estimado do serviço: R$ {valor_total:.2f}')
+    </script>
+
+</body>
+</html>
